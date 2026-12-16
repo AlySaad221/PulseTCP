@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Pulse",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "build.cmd"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Run Pulse",
+      "type": "process",
+      "command": "${workspaceFolder}\\bin\\PulseTCP.exe",
+      "dependsOn": "Build Pulse",
+      "problemMatcher": []
+    },
+    {
+      "args": [
+        "/d",
+        "/c",
+        "tests\\run.cmd"
+      ],
+      "command": "cmd.exe",
+      "problemMatcher": [],
+      "label": "Test Pulse",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "type": "process"
+    }
+  ]
+}
